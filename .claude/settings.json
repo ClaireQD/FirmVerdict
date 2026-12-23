@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python tools/*:*)",
+      "Bash(python3 tools/*:*)",
+      "Bash(python -I tools/*:*)",
+      "Bash(python3 -I tools/*:*)",
+      "Bash(tmux:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker exec:*)",
+      "Bash(binwalk:*)",
+      "Bash(strings:*)",
+      "Bash(readelf:*)",
+      "Bash(nm:*)",
+      "Bash(file:*)",
+      "Bash(sha256sum:*)",
+      "Bash(curl:*)",
+      "Bash(nc:*)",
+      "Bash(nmap:*)",
+      "Bash(ss:*)",
+      "Bash(netstat:*)",
+      "Bash(pgrep:*)",
+      "Bash(tail:*)",
+      "Bash(grep:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "WebFetch(domain:services.nvd.nist.gov)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.exploit-db.com)",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ],
+    "deny": [
+      "Edit(cases/**/case.yaml)",
+      "Write(cases/**/case.yaml)",
+      "Bash(rm -rf /raid5/fp/firmverdict/cases:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/validate_case.py"
+          }
+        ]
+      }
+    ]
+  }
+}
