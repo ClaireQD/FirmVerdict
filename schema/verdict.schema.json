@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirmVerdict verdict report schema",
+  "type": "object",
+  "required": ["case_id", "verdict", "confidence", "evidence"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "cve": {"type": "string"},
+    "verdict": {"enum": ["affected", "not_affected", "undetermined"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": {"enum": ["firmware", "rehost", "semantics", "exploration", "poc", "static"]},
+          "path": {"type": "string", "description": "Path to the evidence file"},
+          "summary": {"type": "string"}
+        }
+      }
+    },
+    "poc_path": {"type": "string", "description": "Required when verdict=affected; points to poc/verify.md"},
+    "levitation_final": {"type": "string", "description": "Final levitation level L0-L4"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "report_path": {"type": "string"}
+  }
+}
