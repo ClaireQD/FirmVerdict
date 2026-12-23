@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FirmVerdict case.yaml schema",
+  "type": "object",
+  "required": ["case_id", "cve", "device", "state", "history"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "cve": {"type": "string", "pattern": "^CVE-\\d{4}-\\d{4,}$"},
+    "device": {"type": "string"},
+    "state": {
+      "enum": ["new", "acquiring", "extracted", "rehosting", "analyzing",
+               "exploring", "verifying", "verdicted", "failed", "manual"]
+    },
+    "attempts": {"type": "object"},
+    "budget": {"type": "object"},
+    "verdict": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["value"],
+         "properties": {"value": {"enum": ["affected", "not_affected", "undetermined"]},
+                        "poc": {"type": "string"}, "reason": {"type": "string"}, "at": {"type": "string"}}}
+      ]
+    },
+    "manual_count": {"type": "integer"},
+    "history": {"type": "array"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}
