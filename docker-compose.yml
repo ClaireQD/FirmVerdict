@@ -1,0 +1,14 @@
+services:
+  firmverdict:
+    build: ./docker
+    image: firmverdict:latest
+    container_name: firmverdict
+    privileged: true          # FirmAE needs TAP/iptables/network namespaces
+    network_mode: host        # emulated instance IPs are directly reachable on the server network; for local debugging just map the corresponding ports on the router
+    volumes:
+      - /raid5/file:/raid5/file   # repo, image library, and Ghidra projects all live on the host disk
+    working_dir: /raid5/file/firmverdict
+    stdin_open: true
+    tty: true
+    command: sleep infinity
+    restart: unless-stopped
